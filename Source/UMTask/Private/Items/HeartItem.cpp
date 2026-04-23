@@ -2,13 +2,14 @@
 
 
 #include "UMTask/Public/Items/HeartItem.h"
+#include "UMTask/Public/UMTaskGameplayTags.h"
 
 
 // Sets default values
 AHeartItem::AHeartItem()
 {
-	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
+	ItemTag = UMTaskGameplayTags::Task_Achievement_Heart;
 }
 
 // Called when the game starts or when spawned

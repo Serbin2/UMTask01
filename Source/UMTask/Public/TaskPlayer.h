@@ -4,12 +4,15 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "GameplayTagContainer.h"
 #include "TaskPlayer.generated.h"
 
 class ATaskItem;
 class UInputMappingContext;
 class UInputAction;
 struct FInputActionValue;
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnItemUsed);
 
 UCLASS()
 class UMTASK_API ATaskPlayer : public ACharacter
@@ -34,6 +37,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category = "Task")
 	void UseItem();
+
+	UPROPERTY(BlueprintAssignable, Category = "Task")
+	FOnItemUsed OnItemUsed;
 	
 	UFUNCTION(BlueprintCallable, Category = "Task")
 	ATaskItem* GetCurrentItem();
@@ -60,5 +66,5 @@ public:
 	TMap<TSubclassOf<ATaskItem>, int32> ItemInfo;
 
 	UPROPERTY(BlueprintReadWrite, VisibleAnywhere, Category = "Task")
-	TSet<TSubclassOf<ATaskItem>> Tag;
+	TSet<FGameplayTag> Tag;
 };

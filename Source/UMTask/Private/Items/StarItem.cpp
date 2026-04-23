@@ -2,13 +2,14 @@
 
 
 #include "UMTask/Public/Items/StarItem.h"
+#include "UMTask/Public/UMTaskGameplayTags.h"
 
 
 // Sets default values
 AStarItem::AStarItem()
 {
-	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
+	ItemTag = UMTaskGameplayTags::Task_Achievement_Star;
 }
 
 // Called when the game starts or when spawned

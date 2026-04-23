@@ -74,16 +74,29 @@ void ATaskPlayer::GetItem_Implementation(ATaskItem* Item)
 	TSubclassOf<ATaskItem> ItemClass = Item->GetClass();
 
 	Inventory.Add(Item);
-	ItemInfo.FindOrAdd(ItemClass)++;
-	Tag.Add(ItemClass);
+	int32 Count = ++ItemInfo.FindOrAdd(ItemClass);
+	//	TMap은 []로 접근시 키가 없으면 크래시한다.
+	//	++ItemInfo[ItemClass]; 와 같은 사용은 불가능
+	//	std::map과 다른점!
+	
+	if (Count >= 3 && Item->ItemTag.IsValid())
+	{
+		Tag.Add(Item->ItemTag);
+	}
 }
 
 void ATaskPlayer::UseItem()
 {
 	if (Inventory.IsEmpty()) return;
-
+	
+	if (!Tag.Contains(Inventory.Last()->ItemTag))
+	{
+		return;
+	}
 	TObjectPtr<ATaskItem> Item = Inventory.Pop();
 	Item->UseItem();
+	ItemInfo[Item->GetClass()]--;
+	OnItemUsed.Broadcast();
 }
 
 ATaskItem* ATaskPlayer::GetCurrentItem()

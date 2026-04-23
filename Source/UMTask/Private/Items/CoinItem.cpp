@@ -2,13 +2,14 @@
 
 
 #include "UMTask/Public/Items/CoinItem.h"
+#include "UMTask/Public/UMTaskGameplayTags.h"
 
 
 // Sets default values
 ACoinItem::ACoinItem()
 {
-	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
+	ItemTag = UMTaskGameplayTags::Task_Achievement_Coin;
 }
 
 // Called when the game starts or when spawned
